@@ -30,6 +30,12 @@ function isSpam(body: Record<string, string>): boolean {
   // URL spam patterns
   const urlCount = (body.message.match(/https?:\/\//g) ?? []).length;
   if (urlCount > 2) return true;
+  // Werbe-Spam (Dez. 2026): Name ohne einen einzigen Buchstaben (z. B. "999999999")
+  // oder bekannte Spam-Domains. Links bleiben hier im Rahmen von urlCount erlaubt.
+  const n = String(body.name || '').trim();
+  if (n && !/\p{L}/u.test(n)) return true;
+  const t = `${body.subject || ''} ${body.message || ''} ${body.email || ''}`.toLowerCase();
+  if (['tanthroughswim.store', 'keemail.me'].some(d => t.includes(d))) return true;
   return false;
 }
 
