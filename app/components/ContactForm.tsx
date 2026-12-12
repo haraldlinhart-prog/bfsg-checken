@@ -87,6 +87,7 @@ export default function ContactForm({ lang = 'de' }: { lang?: Lang }) {
   const t = T[lang];
   const [state, setState] = useState<FormState>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  const [startedAt] = useState(() => Date.now());
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -118,6 +119,7 @@ export default function ContactForm({ lang = 'de' }: { lang?: Lang }) {
           subject: form.subject,
           message: form.message,
           website: form.website, // honeypot
+          elapsed: Date.now() - startedAt,
         }),
       });
       const data = await resp.json();

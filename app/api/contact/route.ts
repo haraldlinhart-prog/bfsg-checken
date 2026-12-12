@@ -58,7 +58,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: en ? 'Invalid request' : 'Ungültige Anfrage' }, { status: 400 });
   }
 
-  const { name, email, subject, message, website } = body;
+  const { name, email, subject, message, website, elapsed } = body;
+
+  // Honeypot + Verweildauer serverseitig, still quittieren
+  if ((website && String(website).trim() !== '') || !(Number(elapsed) >= 3000)) {
+    return NextResponse.json({ ok: true });
+  }
 
   // Validate required fields
   if (!name?.trim() || !email?.trim() || !message?.trim()) {
