@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import '../globals.css';
 import { SITE_URL } from '../components/i18n';
 
+import Pan21Counter from '../Pan21Counter';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'Kostenloser BFSG-Check: Barrierefreiheit prüfen | bfsg-checken.de',
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="de">
-      <body>{children}</body>
+      <body>{children}<Pan21Counter /></body>
     </html>
   );
 }
